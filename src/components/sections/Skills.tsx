@@ -120,13 +120,12 @@ export default function Skills({ lang }: SkillsProps) {
           className="skills-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(4, 1fr)",
+            gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
             gap: "16px",
           }}
         >
           {skillData.map((skill, i) => {
             const accent = accentMap[skill.color];
-            const isLarge = skill.category.en === "Frontend" || skill.category.en === "Backend";
             return (
               <motion.div
                 key={skill.category.en}
@@ -134,9 +133,7 @@ export default function Skills({ lang }: SkillsProps) {
                 whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                style={{
-                  gridColumn: isLarge ? "span 2" : "span 1",
-                }}
+                style={{ height: "100%" }}
               >
                 <Tilt
                   tiltMaxAngleX={6}
@@ -157,10 +154,11 @@ export default function Skills({ lang }: SkillsProps) {
                     transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                     style={{
                       ...cardGlass,
-                      borderColor: isLarge ? accent.icon : "var(--border)",
                       borderRadius: "12px",
                       padding: "20px",
                       height: "100%",
+                      display: "flex",
+                      flexDirection: "column",
                       cursor: "default",
                       transitionProperty: "border-color, box-shadow, transform",
                     }}
@@ -207,6 +205,17 @@ export default function Skills({ lang }: SkillsProps) {
                         </span>
                       ))}
                     </div>
+                    <p
+                      style={{
+                        color: "var(--text-muted)",
+                        fontSize: "12px",
+                        lineHeight: 1.6,
+                        marginTop: "auto",
+                        paddingTop: "16px",
+                      }}
+                    >
+                      {skill.note[lang]}
+                    </p>
                   </motion.div>
                 </Tilt>
               </motion.div>

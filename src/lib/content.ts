@@ -13,6 +13,30 @@ export const projects: Project[] = [
     featured: true,
     status: "live",
     imageUrl: "/projects/summer-dent-logo.png",
+    evidence: {
+      title: { en: "Implementation brief", es: "Ficha técnica" },
+      facts: [
+        {
+          label: { en: "Context", es: "Contexto" },
+          value: { en: "Dental-clinic operations", es: "Operación de una clínica odontológica" },
+        },
+        {
+          label: { en: "Responsibility", es: "Responsabilidad" },
+          value: { en: "Maintain a production system", es: "Mantener un sistema en producción" },
+        },
+        {
+          label: { en: "Workflows", es: "Flujos" },
+          value: {
+            en: "Patients, appointments, treatments, inventory and finance",
+            es: "Pacientes, citas, tratamientos, inventario y finanzas",
+          },
+        },
+        {
+          label: { en: "Stack", es: "Stack" },
+          value: { en: "React, Node.js, Express, PostgreSQL and Supabase", es: "React, Node.js, Express, PostgreSQL y Supabase" },
+        },
+      ],
+    },
   },
   {
     id: "scikick",
@@ -27,6 +51,23 @@ export const projects: Project[] = [
     featured: true,
     status: "live",
     imageUrl: "/projects/scikick.png",
+    evidence: {
+      title: { en: "Implementation brief", es: "Ficha técnica" },
+      facts: [
+        {
+          label: { en: "Method", es: "Método" },
+          value: { en: "Dixon-Coles blended with a LightGBM ensemble", es: "Dixon-Coles combinado con un ensemble LightGBM" },
+        },
+        {
+          label: { en: "Testing", es: "Pruebas" },
+          value: { en: "600 automated tests (374 backend, 226 frontend)", es: "600 pruebas automatizadas (374 backend, 226 frontend)" },
+        },
+        {
+          label: { en: "Deployment", es: "Despliegue" },
+          value: { en: "React + FastAPI on Cloudflare Pages", es: "React + FastAPI en Cloudflare Pages" },
+        },
+      ],
+    },
   },
   {
     id: "eventual",
@@ -40,6 +81,23 @@ export const projects: Project[] = [
     featured: true,
     status: "repository",
     imageUrl: "/projects/eventual.png",
+    evidence: {
+      title: { en: "Implementation brief", es: "Ficha técnica" },
+      facts: [
+        {
+          label: { en: "Scope", es: "Alcance" },
+          value: { en: "13/13 requirements, built solo end to end", es: "13/13 requisitos, construido en solitario de punta a punta" },
+        },
+        {
+          label: { en: "Testing", es: "Pruebas" },
+          value: { en: "137 passing tests", es: "137 pruebas en verde" },
+        },
+        {
+          label: { en: "Access control", es: "Control de acceso" },
+          value: { en: "RBAC for 4 roles", es: "RBAC para 4 roles" },
+        },
+      ],
+    },
   },
   {
     id: "roomify",
@@ -55,6 +113,23 @@ export const projects: Project[] = [
     featured: true,
     status: "deployed",
     imageUrl: "/projects/roomify.png",
+    evidence: {
+      title: { en: "Implementation brief", es: "Ficha técnica" },
+      facts: [
+        {
+          label: { en: "Input", es: "Entrada" },
+          value: { en: "2D floor plans", es: "Planos 2D" },
+        },
+        {
+          label: { en: "Output", es: "Salida" },
+          value: { en: "AI-rendered realistic spaces", es: "Espacios realistas renderizados con IA" },
+        },
+        {
+          label: { en: "Access", es: "Acceso" },
+          value: { en: "Deployed on Puter; account required", es: "Desplegado en Puter; requiere cuenta" },
+        },
+      ],
+    },
   },
   {
     id: "chatcito",
@@ -68,6 +143,23 @@ export const projects: Project[] = [
     featured: false,
     status: "repository",
     imageUrl: "/projects/chatcito.svg",
+    evidence: {
+      title: { en: "Implementation brief", es: "Ficha técnica" },
+      facts: [
+        {
+          label: { en: "Authentication", es: "Autenticación" },
+          value: { en: "Firebase Authentication", es: "Firebase Authentication" },
+        },
+        {
+          label: { en: "Messaging", es: "Mensajería" },
+          value: { en: "Private chat with FCM push notifications", es: "Chat privado con notificaciones push FCM" },
+        },
+        {
+          label: { en: "State & UI", es: "Estado e UI" },
+          value: { en: "Riverpod and Material 3", es: "Riverpod y Material 3" },
+        },
+      ],
+    },
   },
   {
     id: "sentinel",
@@ -82,6 +174,14 @@ export const projects: Project[] = [
     featured: false,
     status: "live",
     imageUrl: "/projects/sentinel.svg",
+    evidence: {
+      title: { en: "How Sentinel finds erosion", es: "Cómo Sentinel detecta erosión" },
+      steps: [
+        { en: "Repository source", es: "Código fuente del repositorio" },
+        { en: "tree-sitter dependency graph", es: "Grafo de dependencias con tree-sitter" },
+        { en: "8 rules, violation origins and Git regression tracking", es: "8 reglas, origen de violaciones y seguimiento de regresión en Git" },
+      ],
+    },
   },
   {
     id: "e2e-apis",
@@ -95,6 +195,23 @@ export const projects: Project[] = [
     featured: false,
     status: "repository",
     imageUrl: "/projects/e2e-apis.svg",
+    evidence: {
+      title: { en: "Implementation brief", es: "Ficha técnica" },
+      facts: [
+        {
+          label: { en: "Coverage", es: "Cobertura" },
+          value: { en: "Automated API and UI tests", es: "Pruebas automatizadas de APIs y UI" },
+        },
+        {
+          label: { en: "Pattern", es: "Patrón" },
+          value: { en: "Page Object Model and custom commands", es: "Page Object Model y comandos custom" },
+        },
+        {
+          label: { en: "CI & reporting", es: "CI y reportes" },
+          value: { en: "GitHub Actions with Mochawesome reports", es: "GitHub Actions con reportes Mochawesome" },
+        },
+      ],
+    },
   },
 ];
 
@@ -103,31 +220,61 @@ export const skills: Skill[] = [
     category: { en: "Frontend", es: "Frontend" },
     icon: "layout",
     items: ["React", "TypeScript", "JavaScript", "Next.js", "Tailwind CSS", "Vite"],
+    note: {
+      en: "Interfaces for clinic staff and live analytics dashboards.",
+      es: "Interfaces para personal de clínicas y dashboards de analítica en vivo.",
+    },
     color: "blue",
   },
   {
     category: { en: "Backend & Data", es: "Backend y datos" },
     icon: "server",
     items: ["Node.js", "Express.js", "Python", "FastAPI", "PostgreSQL", "Supabase"],
+    note: {
+      en: "REST APIs, authentication and PostgreSQL-backed services.",
+      es: "APIs REST, autenticación y servicios con PostgreSQL.",
+    },
     color: "cyan",
   },
   {
     category: { en: "Applied AI", es: "IA aplicada" },
     icon: "brain",
     items: ["OpenAI API", "Embeddings", "LightGBM", "NLP"],
+    note: {
+      en: "Applied in embeddings, semantic search and football prediction models.",
+      es: "Aplicado en embeddings, búsqueda semántica y modelos de predicción de fútbol.",
+    },
     color: "purple",
   },
   {
     category: { en: "Mobile", es: "Mobile" },
     icon: "device-mobile",
     items: ["Flutter", "Dart", "Firebase", "BLoC", "Riverpod", "MVVM", "Clean Architecture"],
+    note: {
+      en: "Shipped chat and event apps with Firebase and structured state.",
+      es: "Apps de chat y eventos con Firebase y estado estructurado.",
+    },
     color: "cyan",
   },
   {
-    category: { en: "Tools & DevOps", es: "Herramientas" },
+    category: { en: "Tools & DevOps", es: "Herramientas y DevOps" },
     icon: "tools",
-    items: ["Git", "Docker", "Cypress", "Postman", "Vercel", "Render", "GitHub Actions", "Jest", "Cloudflare"],
+    items: ["Git", "Docker", "Vercel", "Render", "GitHub Actions", "Cloudflare"],
+    note: {
+      en: "Containerized builds and deployments across Vercel and Cloudflare.",
+      es: "Builds containerizados y despliegues en Vercel y Cloudflare.",
+    },
     color: "gray",
+  },
+  {
+    category: { en: "Testing & Quality", es: "Testing y calidad" },
+    icon: "code",
+    items: ["Cypress", "Jest", "Postman", "Mochawesome"],
+    note: {
+      en: "600 automated tests on SciKick and 137 on Eventual, with CI reporting.",
+      es: "600 pruebas automatizadas en SciKick y 137 en Eventual, con reportes en CI.",
+    },
+    color: "blue",
   },
 ];
 

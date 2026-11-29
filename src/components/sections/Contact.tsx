@@ -59,6 +59,7 @@ const socialLinks = [
 
 export default function Contact({ lang }: ContactProps) {
   const t = contactContent[lang];
+  const opportunityMailto = `mailto:${links.email}?subject=${encodeURIComponent(t.email_subject)}&body=${encodeURIComponent(t.email_body)}`;
 
   const copyEmail = async () => {
     try {
@@ -197,6 +198,21 @@ export default function Contact({ lang }: ContactProps) {
               </div>
             </div>
 
+            <div
+              style={{
+                borderLeft: "2px solid var(--accent)",
+                marginBottom: "20px",
+                paddingLeft: "12px",
+              }}
+            >
+              <h3 style={{ color: "var(--text)", fontSize: "15px", lineHeight: 1.4, marginBottom: "6px" }}>
+                {t.brief_title}
+              </h3>
+              <p style={{ color: "var(--text-muted)", fontSize: "13px", lineHeight: 1.6 }}>
+                {t.brief_text}
+              </p>
+            </div>
+
             <button
               type="button"
               onClick={copyEmail}
@@ -244,9 +260,10 @@ export default function Contact({ lang }: ContactProps) {
                 padding: "10px 20px",
                 borderRadius: "8px",
                 background: "var(--accent-btn-bg)",
-                  color: "var(--accent-btn-text)",
+                color: "var(--accent-btn-text)",
                 fontSize: "13px",
                 fontWeight: 500,
+                minHeight: "44px",
                 textDecoration: "none",
               }}
             >
@@ -264,6 +281,21 @@ export default function Contact({ lang }: ContactProps) {
                 />
               </svg>
               {t.cta}
+            </a>
+            <a
+              href={opportunityMailto}
+              style={{
+                alignItems: "center",
+                color: "var(--accent-text)",
+                display: "inline-flex",
+                fontSize: "13px",
+                marginLeft: "16px",
+                minHeight: "44px",
+                textDecoration: "none",
+                verticalAlign: "middle",
+              }}
+            >
+              {t.opportunity_cta} →
             </a>
           </motion.div>
 
