@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "motion/react";
 import { glass, glassBlue } from "@/lib/styles";
 import MagneticHover from "@/components/ui/MagneticHover";
+import ProjectEvidence from "@/components/ui/ProjectEvidence";
 import Tilt from "react-parallax-tilt";
 import type { Lang, Project } from "@/types";
 
@@ -96,6 +97,8 @@ export default function ProjectCard({ project, index, accent, lang, copy }: Proj
 
   return (
     <motion.div
+      id={project.id}
+      style={{ height: "100%", scrollMarginTop: "80px" }}
       initial={{ opacity: 0, y: featured ? 24 : 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -113,7 +116,7 @@ export default function ProjectCard({ project, index, accent, lang, copy }: Proj
         glareMaxOpacity={featured ? 0.15 : 0.1}
         glareColor={featured ? "rgba(91,140,255,0.2)" : "rgba(91,140,255,0.15)"}
         glarePosition="all"
-        style={{ borderRadius: featured ? "16px" : "12px" }}
+        style={{ borderRadius: featured ? "16px" : "12px", height: "100%" }}
       >
         <div
           style={{
@@ -122,6 +125,9 @@ export default function ProjectCard({ project, index, accent, lang, copy }: Proj
             padding: featured ? "24px" : "20px",
             overflow: "hidden",
             position: "relative",
+            display: "flex",
+            flexDirection: "column",
+            height: "100%",
           }}
         >
           {featured && project.imageUrl && (
@@ -172,6 +178,7 @@ export default function ProjectCard({ project, index, accent, lang, copy }: Proj
           >
             {project.description[lang]}
           </p>
+          {project.evidence && <ProjectEvidence evidence={project.evidence} lang={lang} />}
           <ProjectTags tags={project.tags} tag={tag} />
           <ProjectActions project={project} copy={copy} lang={lang} />
         </div>
@@ -270,7 +277,7 @@ function ProjectActions({
   lang: Lang;
 }) {
   return (
-    <div style={{ display: "flex", gap: "16px" }}>
+    <div style={{ display: "flex", gap: "16px", marginTop: "auto", paddingTop: "4px" }}>
       {project.liveUrl && (
         <MagneticHover strength={0.2}>
           <a

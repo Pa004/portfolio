@@ -1,7 +1,20 @@
+export type LocalizedText = { en: string; es: string };
+
+export interface ProjectEvidenceFact {
+  label: LocalizedText;
+  value: LocalizedText;
+}
+
+export interface ProjectEvidence {
+  title: LocalizedText;
+  facts?: ProjectEvidenceFact[];
+  steps?: LocalizedText[];
+}
+
 export interface Project {
   id: string;
   name: string;
-  description: { en: string; es: string };
+  description: LocalizedText;
   tags: string[];
   liveUrl?: string;
   liveAction?: { en: string; es: string };
@@ -9,12 +22,14 @@ export interface Project {
   featured: boolean;
   status: "live" | "deployed" | "repository";
   imageUrl?: string;
+  evidence?: ProjectEvidence;
 }
 
 export interface Skill {
   category: { en: string; es: string };
   icon: string;
   items: string[];
+  note: LocalizedText;
   color: "blue" | "cyan" | "gray" | "purple";
 }
 
