@@ -256,6 +256,52 @@ export default function Hero({ lang = "en" }: HeroProps) {
               </a>
             </motion.div>
 
+            <motion.nav
+              aria-label={t.proof_label}
+              custom={6}
+              initial="hidden"
+              animate="visible"
+              variants={fadeUp}
+              style={{ marginTop: "32px" }}
+            >
+              <p
+                style={{
+                  color: "var(--text-muted)",
+                  fontFamily: "var(--font-geist-mono)",
+                  fontSize: "11px",
+                  letterSpacing: "0.12em",
+                  marginBottom: "10px",
+                  textTransform: "uppercase",
+                }}
+              >
+                {t.proof_label}
+              </p>
+              <div className="proof-grid" style={{ display: "grid", gap: "8px", gridTemplateColumns: "repeat(3, minmax(0, 1fr))" }}>
+                {t.proof.map((proof) => (
+                  <a
+                    key={proof.href}
+                    href={proof.href}
+                    style={{
+                      background: "var(--surface-dim)",
+                      border: "1px solid var(--border)",
+                      borderRadius: "8px",
+                      color: "var(--text)",
+                      display: "flex",
+                      flexDirection: "column",
+                      gap: "2px",
+                      justifyContent: "center",
+                      minHeight: "56px",
+                      padding: "10px 12px",
+                      textDecoration: "none",
+                    }}
+                  >
+                    <span style={{ color: "var(--accent)", fontSize: "12px", fontWeight: 600 }}>{proof.label}</span>
+                    <span style={{ color: "var(--text-muted)", fontSize: "11px", lineHeight: 1.3 }}>{proof.detail}</span>
+                  </a>
+                ))}
+              </div>
+            </motion.nav>
+
             <motion.div
               custom={7}
               initial="hidden"

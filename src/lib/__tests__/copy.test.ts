@@ -48,6 +48,12 @@ describe("section copy exports", () => {
     expect(repositories).toMatchObject({ value: 23, suffix: "" });
   });
 
+  it("provides proof links and an opportunity email template", () => {
+    expect(heroContent.en.proof).toHaveLength(3);
+    expect(contactContent.en.email_subject).not.toBe("");
+    expect(contactContent.es.email_body).not.toBe("");
+  });
+
   it("experience items are bilingual and have distinct ids", () => {
     expectBilingualParity(experienceItems);
     const ids = experienceItems.map((item) => item.id);

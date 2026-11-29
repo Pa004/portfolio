@@ -63,6 +63,25 @@ describe("projects", () => {
       expect(project?.liveUrl).toBeUndefined();
     }
   });
+
+  it("provides bilingual evidence for the production and architecture projects", () => {
+    const summerDent = projects.find((project) => project.id === "summer-dent");
+    const sentinel = projects.find((project) => project.id === "sentinel");
+
+    expect(summerDent?.evidence?.facts).toHaveLength(4);
+    expect(sentinel?.evidence?.steps).toHaveLength(3);
+    expectBilingualParity(summerDent?.evidence);
+    expectBilingualParity(sentinel?.evidence);
+  });
+
+  it("gives every project evidence so no card is left empty", () => {
+    for (const project of projects) {
+      const facts = project.evidence?.facts ?? [];
+      const steps = project.evidence?.steps ?? [];
+      expect(facts.length + steps.length, `${project.id} needs evidence`).toBeGreaterThan(0);
+      expectBilingualParity(project.evidence);
+    }
+  });
 });
 
 describe("skills", () => {

@@ -188,6 +188,12 @@ section { scroll-margin-top: 70px; }
   }
 }
 
+@media (max-width: 640px) {
+  .proof-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
 a:hover .nav-underline {
   width: 100%;
   left: 0;
