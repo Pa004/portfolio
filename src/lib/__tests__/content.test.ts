@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { expectBilingualParity, isBilingual } from "./helpers";
-import { links, projects, skills, educationItems } from "../content";
+import { educationItems, links, professionalCredentials, projects, skills } from "../content";
 
 describe("projects", () => {
   it("each project has bilingual description", () => {
@@ -102,6 +102,30 @@ describe("education", () => {
     for (const item of educationItems) {
       expect(["degree", "cert"]).toContain(item.type);
       expect(["blue", "cyan", "purple"]).toContain(item.accent);
+    }
+  });
+
+  it("keeps the timeline for formal education only", () => {
+    expect(educationItems.some((item) => item.id.startsWith("datacamp"))).toBe(false);
+  });
+
+  it("lists seven flat credentials with verified HTTPS links", () => {
+    expectBilingualParity(professionalCredentials);
+    const ids = professionalCredentials.map((credential) => credential.id);
+
+    expect(professionalCredentials).toHaveLength(7);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const credential of professionalCredentials) {
+      expect(credential.url.startsWith("https://")).toBe(true);
+      expect(credential.imageUrls.length).toBeGreaterThan(0);
+      expect(new Set(credential.imageUrls).size).toBe(credential.imageUrls.length);
+      for (const image of credential.imageUrls) {
+        expect(image.startsWith("/credentials/")).toBe(true);
+      }
+      expect(credential.issued).not.toBe("");
+      expect(credential.year).not.toBe("");
+      expect(credential.shortTitle.en.trim()).not.toBe("");
+      expect(credential.shortTitle.es.trim()).not.toBe("");
     }
   });
 });
