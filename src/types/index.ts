@@ -55,6 +55,21 @@ export interface EducationItemData {
   current: boolean;
 }
 
+export interface ProfessionalCredential {
+  id: string;
+  title: LocalizedText;
+  shortTitle: LocalizedText;
+  issuer: string;
+  type: LocalizedText;
+  issued: string;
+  expires?: string;
+  year: string;
+  expiresYear?: string;
+  url: string;
+  imageUrls: string[];
+  imageEmphasis?: "second";
+}
+
 export interface ExperienceItemData {
   id: string;
   role: { en: string; es: string };

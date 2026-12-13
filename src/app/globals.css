@@ -223,6 +223,7 @@ a:hover .nav-underline {
   }
 }
 
+
 @media (max-width: 768px) {
   .projects-featured-grid {
     grid-template-columns: 1fr;
@@ -236,6 +237,193 @@ a:hover .nav-underline {
 .project-link:hover {
   opacity: 0.85;
   transform: translateY(-1px);
+}
+
+.credentials-header {
+  align-items: flex-end;
+  display: flex;
+  gap: 24px;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.credentials-controls {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 8px;
+}
+
+.credentials-control {
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  display: inline-flex;
+  font-size: 18px;
+  height: 44px;
+  justify-content: center;
+  transition: background 0.16s ease, border-color 0.16s ease;
+  width: 44px;
+}
+
+.credentials-control:disabled {
+  cursor: not-allowed;
+  opacity: 0.35;
+}
+
+.credentials-control:not(:disabled):hover {
+  background: var(--surface-hover);
+  border-color: var(--accent);
+}
+
+.credentials-rail {
+  display: flex;
+  gap: 16px;
+  list-style: none;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  padding: 8px 2px 16px;
+  scroll-padding-inline: 2px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.credentials-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.credentials-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  flex: 0 0 288px;
+  height: 320px;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
+}
+
+.credentials-card:hover,
+.credentials-card:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-2px);
+}
+
+.credentials-card-link {
+  align-items: center;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 20px;
+  text-align: center;
+  text-decoration: none;
+  width: 100%;
+}
+
+.credentials-card-images {
+  align-items: center;
+  background: var(--surface-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  display: flex;
+  gap: 8px;
+  height: 128px;
+  justify-content: center;
+  margin-bottom: 16px;
+  padding: 12px;
+  width: 128px;
+}
+
+.credentials-card-images[data-count="2"] {
+  width: 224px;
+}
+
+.credentials-card-image {
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  flex: 1 1 0;
+  height: 100%;
+  min-width: 0;
+}
+
+.credentials-card-images[data-emphasis="second"] .credentials-card-image:last-child {
+  flex-grow: 1.4;
+}
+
+.credentials-card-issuer {
+  color: var(--text-muted);
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+}
+
+.credentials-card-title {
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-bottom: 12px;
+  overflow: hidden;
+}
+
+.credentials-card-footer {
+  align-items: center;
+  border-top: 1px solid var(--border);
+  color: var(--text-muted);
+  display: flex;
+  font-family: var(--font-geist-mono), monospace;
+  font-size: 10px;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 12px;
+  width: 100%;
+}
+
+.credentials-card-verify {
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--accent-text);
+  display: inline-flex;
+  height: 32px;
+  justify-content: center;
+  width: 32px;
+}
+
+@media (max-width: 768px) {
+  .credentials-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .credentials-card {
+    flex-basis: min(280px, calc(100vw - 64px));
+  }
+
+  .credentials-card-images {
+    height: 112px;
+    width: 112px;
+  }
+
+  .credentials-card-images[data-count="2"] {
+    width: 208px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .credentials-card:hover,
+  .credentials-card:focus-within {
+    transform: none;
+  }
 }
 
 section.section-fade-top::before,

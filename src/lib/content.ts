@@ -1,4 +1,9 @@
-import { EducationItemData, Project, Skill } from "@/types";
+import {
+  EducationItemData,
+  ProfessionalCredential,
+  Project,
+  Skill,
+} from "@/types";
 
 export const projects: Project[] = [
   {
@@ -315,55 +320,119 @@ export const educationItems: EducationItemData[] = [
     accent: "blue",
     current: true,
   },
+];
+
+export const professionalCredentials: ProfessionalCredential[] = [
   {
-    id: "datacamp-ai",
-    type: "cert",
-    institution: "DataCamp",
-    degree: {
+    id: "datacamp-ai-engineer",
+    title: {
       en: "AI Engineer for Developers Associate",
       es: "AI Engineer for Developers Associate",
     },
-    period: "Jun 4, 2026 — Jun 3, 2028",
-    location: "Online",
-    description: {
-      en: "Certification focused on building AI-powered applications using the OpenAI API, including embeddings, semantic search and conversational systems.",
-      es: "Certificación enfocada en construir aplicaciones potenciadas con IA usando la API de OpenAI, incluyendo embeddings, búsqueda semántica y sistemas conversacionales.",
-    },
-    tags: ["OpenAI API", "Embeddings", "Semantic Search", "AI Engineering"],
-    links: [
-      {
-        label: "DataCamp",
-        url: "https://www.datacamp.com/certificate/AIEDA0010543717785",
-        color: "#03ef62",
-      },
-    ],
-    accent: "cyan",
-    current: false,
+    shortTitle: { en: "AI Engineer Associate", es: "Asociado en Ingeniería de IA" },
+    issuer: "DataCamp",
+    type: { en: "Professional certificate", es: "Certificado profesional" },
+    issued: "Jun 4, 2026",
+    expires: "Jun 3, 2028",
+    year: "2026",
+    expiresYear: "2028",
+    url: "https://www.datacamp.com/certificate/AIEDA0010543717785",
+    imageUrls: ["/credentials/datacamp-ai.webp"],
   },
   {
-    id: "datacamp-de",
-    type: "cert",
-    institution: "DataCamp",
-    degree: {
-      en: "Data Engineer Certificate",
-      es: "Certificado Data Engineer",
+    id: "datacamp-data-engineer",
+    title: { en: "Data Engineer Certificate", es: "Certificado Data Engineer" },
+    shortTitle: { en: "Data Engineer Certificate", es: "Certificado Data Engineer" },
+    issuer: "DataCamp",
+    type: { en: "Professional certificate", es: "Certificado profesional" },
+    issued: "Jun 5, 2026",
+    expires: "Jun 4, 2028",
+    year: "2026",
+    expiresYear: "2028",
+    url: "https://www.datacamp.com/certificate/DE0015585598056",
+    imageUrls: ["/credentials/datacamp-data.webp"],
+  },
+  {
+    id: "github-professional",
+    title: {
+      en: "Career Essentials in GitHub Professional Certificate",
+      es: "Career Essentials in GitHub Professional Certificate",
     },
-    period: "Jun 5, 2026 — Jun 4, 2028",
-    location: "Online",
-    description: {
-      en: "Certification covering data engineering fundamentals including data pipelines, ETL processes, data warehousing and modern data infrastructure.",
-      es: "Certificación que cubre los fundamentos de ingeniería de datos incluyendo pipelines, procesos ETL, almacenamiento de datos e infraestructura moderna.",
+    shortTitle: {
+      en: "GitHub Professional Certificate",
+      es: "Certificado Profesional de GitHub",
     },
-    tags: ["Data Pipelines", "ETL", "Data Warehousing", "Data Infrastructure"],
-    links: [
-      {
-        label: "DataCamp",
-        url: "https://www.datacamp.com/certificate/DE0015585598056",
-        color: "#03ef62",
-      },
-    ],
-    accent: "purple",
-    current: false,
+    issuer: "GitHub + LinkedIn Learning",
+    type: { en: "Professional certificate", es: "Certificado profesional" },
+    issued: "Sep 6, 2026",
+    year: "2026",
+    url: "https://www.linkedin.com/learning/certificates/acc3562d4d053091ab8bddeb41df2f6306eae6df2140ce406de338a43476161e",
+    imageUrls: ["/credentials/GitHub.png", "/credentials/Linkedin_Learning.png"],
+  },
+  {
+    id: "microsoft-generative-ai",
+    title: {
+      en: "Career Essentials in Generative AI by Microsoft and LinkedIn",
+      es: "Career Essentials in Generative AI by Microsoft and LinkedIn",
+    },
+    shortTitle: { en: "Generative AI Essentials", es: "Esenciales de IA Generativa" },
+    issuer: "Microsoft + LinkedIn Learning",
+    type: { en: "Professional certificate", es: "Certificado profesional" },
+    issued: "Aug 24, 2026",
+    year: "2026",
+    url: "https://www.linkedin.com/learning/certificates/06777eac75f2b15da348de2778010f8101404089274d3903fcc96c6ee1569389",
+    imageUrls: ["/credentials/Microsoft.png", "/credentials/Linkedin_Learning.png"],
+    imageEmphasis: "second",
+  },
+  {
+    id: "google-responsible-ai",
+    title: {
+      en: "Responsible AI: Applying AI Principles with Google Cloud",
+      es: "Responsible AI: Applying AI Principles with Google Cloud",
+    },
+    shortTitle: {
+      en: "Responsible AI with Google Cloud",
+      es: "IA responsable con Google Cloud",
+    },
+    issuer: "Google Skills",
+    type: { en: "Skill badge", es: "Insignia de habilidad" },
+    issued: "Sep 2, 2026",
+    year: "2026",
+    url: "https://www.skills.google/public_profiles/4c6071bc-e4b3-4a79-9f28-6a6bca7fe407/badges/27545828",
+    imageUrls: ["/credentials/google-skills.webp"],
+  },
+  {
+    id: "cisco-cybersecurity",
+    title: {
+      en: "Introduction to Cybersecurity",
+      es: "Introducción a la ciberseguridad",
+    },
+    shortTitle: {
+      en: "Introduction to Cybersecurity",
+      es: "Introducción a la ciberseguridad",
+    },
+    issuer: "Cisco",
+    type: { en: "Foundational credential", es: "Credencial fundamental" },
+    issued: "Aug 18, 2026",
+    year: "2026",
+    url: "https://www.credly.com/badges/b26b0766-8437-4e97-b3cd-325e1b61b2c9",
+    imageUrls: ["/credentials/cisco.webp"],
+  },
+  {
+    id: "google-analytics",
+    title: {
+      en: "Google Analytics Certification (2026)",
+      es: "Google Analytics Certification (2026)",
+    },
+    shortTitle: { en: "Analytics Certification 2026", es: "Certificación de Analítica 2026" },
+    issuer: "Google Skillshop",
+    type: { en: "Professional certification", es: "Certificación profesional" },
+    issued: "Sep 19, 2026",
+    expires: "Sep 19, 2027",
+    year: "2026",
+    expiresYear: "2027",
+    url: "https://skillshop.credential.net/c2afb935-afd0-4a25-9c74-d86a3e407743",
+    imageUrls: ["/credentials/google-analytics.webp"],
   },
 ];
 

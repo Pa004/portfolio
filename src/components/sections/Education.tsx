@@ -3,8 +3,9 @@
 import SectionBackground from "@/components/ui/SectionBackground";
 import SectionHeader from "@/components/ui/SectionHeader";
 import EducationItem from "@/components/ui/EducationItem";
+import ProfessionalCredentials from "@/components/ui/ProfessionalCredentials";
 import { sectionContainer } from "@/lib/styles";
-import { educationItems } from "@/lib/content";
+import { educationItems, professionalCredentials } from "@/lib/content";
 import { educationContent } from "@/lib/copy/education";
 import type { Lang } from "@/types";
 interface EducationProps {
@@ -59,6 +60,19 @@ export default function Education({ lang }: EducationProps) {
             ))}
           </div>
         </div>
+        <ProfessionalCredentials
+          credentials={professionalCredentials}
+          lang={lang}
+          copy={{
+            title: t.credentials_title,
+            subtitle: t.credentials_subtitle,
+            issued: t.issued,
+            expires: t.expires,
+            verify: t.verify,
+            previous: t.previous,
+            next: t.next,
+          }}
+        />
       </div>
     </section>
   );
